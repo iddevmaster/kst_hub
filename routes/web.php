@@ -57,10 +57,12 @@ Route::get("/learn-from-public", [APIController::class, "fromPublic"]);
 // });
 
 Route::middleware(['auth', 'sso.subscription', 'maintenance.gate'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
-    Route::post('/icon', [ProfileController::class, 'updateIcon'])->name('icon.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::middleware('can:edit-profile')->group(function () {
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/icon', [ProfileController::class, 'updateIcon'])->name('icon.update');
+        Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    });
     Route::post('/notic/send', [HomeController::class, 'sendMessage'])->name('admin.sendMessage');
     Route::get('/notifications/mark-as-read/{id}', [HomeController::class, 'markAsRead']);
     Route::get('/notifications/success/{id}', [HomeController::class, 'noticSuccess']);

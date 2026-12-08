@@ -283,9 +283,11 @@
 
                         <x-slot name="content">
                             @if (!(Auth::user()->role === 'TSMCStudent'))
-                                <x-dropdown-link :href="route('profile.edit')">
-                                    {{ __('messages.profile') }}
-                                </x-dropdown-link>
+                                @can('edit-profile')
+                                    <x-dropdown-link :href="route('profile.edit')">
+                                        {{ __('messages.profile') }}
+                                    </x-dropdown-link>
+                                @endcan
                                 <x-dropdown-link :href="Auth::user()->ssoPortalUrl()">
                                     กลับไปยัง Hub SSO
                                 </x-dropdown-link>
@@ -353,6 +355,14 @@
             <x-responsive-nav-link :href="route('courses-enrolled')" :active="request()->routeIs('home')">
                 {{ __('messages.cenrolled') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('certificates.mine')" :active="request()->routeIs('certificates.mine')">
+                {{ __('messages.my_certificates') }}
+            </x-responsive-nav-link>
+            @if (auth()->user()->can('quiz') || auth()->user()->hasAnyRole(['admin', 'superAdmin']))
+                <x-responsive-nav-link :href="route('certificates.manage')" :active="request()->routeIs('certificates.manage')">
+                    {{ __('messages.cert_manage') }}
+                </x-responsive-nav-link>
+            @endif
             @can('quiz')
                 <x-responsive-nav-link :href="route('quiz')" :active="request()->routeIs('home')">
                     {{ __('messages.quiz') }}
@@ -407,9 +417,11 @@
 
                 <div class="mt-3 space-y-1">
                     @if (!(Auth::user()->role === 'TSMCStudent'))
-                        <x-responsive-nav-link :href="route('profile.edit')">
-                            {{ __('messages.profile') }}
-                        </x-responsive-nav-link>
+                        @can('edit-profile')
+                            <x-responsive-nav-link :href="route('profile.edit')">
+                                {{ __('messages.profile') }}
+                            </x-responsive-nav-link>
+                        @endcan
 
                         <x-responsive-nav-link :href="Auth::user()->ssoPortalUrl()">
                             กลับไปยัง Hub SSO
