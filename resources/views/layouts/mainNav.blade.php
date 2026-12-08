@@ -286,7 +286,7 @@
                                 <x-dropdown-link :href="route('profile.edit')">
                                     {{ __('messages.profile') }}
                                 </x-dropdown-link>
-                                <x-dropdown-link href="https://sso.trainingzenter.com/">
+                                <x-dropdown-link :href="Auth::user()->ssoPortalUrl()">
                                     กลับไปยัง Hub SSO
                                 </x-dropdown-link>
                             @endif
@@ -411,7 +411,7 @@
                             {{ __('messages.profile') }}
                         </x-responsive-nav-link>
 
-                        <x-responsive-nav-link href="https://sso.trainingzenter.com/">
+                        <x-responsive-nav-link :href="Auth::user()->ssoPortalUrl()">
                             กลับไปยัง Hub SSO
                         </x-responsive-nav-link>
                     @endif

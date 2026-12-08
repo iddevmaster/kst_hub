@@ -84,6 +84,15 @@ class User extends Authenticatable
         return $agencyId !== null && (string) $this->agency === (string) $agencyId;
     }
 
+    /** Home page of the SSO this session came from, for the "back to Hub SSO" link. */
+    public function ssoPortalUrl(): string
+    {
+        if (session('sso.source') === 'subscription') {
+            return rtrim((string) config('services.sso_subscription.host'), '/');
+        }
+        return 'https://sso.trainingzenter.com/';
+    }
+
     public function logoutFromSSOServer () {
         // Revoke tokens on the SSO this session came from; failures are silent, the session is cleared anyway.
         try {
